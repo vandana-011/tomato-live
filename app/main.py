@@ -2,7 +2,7 @@ import logging
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from sqlalchemy import text
 
 from app.api import (auth, dispatch, evaluation, orders, payments, restaurants, riders, support,
@@ -32,6 +32,11 @@ exceptions.register(app)
 for module in (auth, orders, riders, restaurants, payments, tracking, support, dispatch,
                evaluation):
     app.include_router(module.router)
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse("/docs")
 
 
 @app.get("/health", tags=["health"])
