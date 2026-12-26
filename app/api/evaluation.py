@@ -38,8 +38,9 @@ def actors(data: ActorsIn, db: Session = Depends(get_db)):
     riders, positions, now = users("RIDER", data.riders), {}, utcnow()
     for u in riders:
         lat, lng = positions[u.id] = around()
+        # location_at stays empty so the rider's first real ping is always accepted
         db.add(Rider(id=u.id, capacity=data.rider_capacity, latitude=lat, longitude=lng,
-                     location_at=now, last_seen=now, is_online=True))
+                     last_seen=now, is_online=True))
     restaurants = users("RESTAURANT", data.restaurants)
     for u in restaurants:
         lat, lng = around()

@@ -2,7 +2,7 @@ import hashlib, hmac, json, time, uuid
 from datetime import datetime, timezone
 import httpx
 
-api = httpx.Client(base_url="http://localhost:8000", timeout=30)
+api = httpx.Client(base_url="https://tomato-live-zmex.onrender.com", timeout=90)
 
 def show(step, res):
     print(f"\n== {step}: {res.status_code}\n{res.text[:400]}")
